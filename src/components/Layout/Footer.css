@@ -1,0 +1,103 @@
+/* Base Footer Styles */
+.footer {
+  background-color: var(--secondary-black);
+  color: var(--secondary-white);
+  padding: var(--spacing-10) var(--spacing-6);
+  margin-top: var(--spacing-16);
+}
+
+.footer-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column; /* Mobile-first: stack items */
+  gap: var(--spacing-6);
+}
+
+/* Footer Sections */
+.footer-section {
+  width: 100%; /* Full width on small screens */
+}
+
+.footer-section h3 {
+  font-family: var(--font-heading);
+  font-size: var(--font-size-xl); /* Slightly smaller for base */
+  margin-bottom: var(--spacing-4);
+  color: var(--primary-orange);
+}
+
+.footer-section p,
+.footer-section ul li a {
+  font-family: var(--font-body);
+  font-size: var(--font-size-base);
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.footer-section ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.footer-section ul li {
+  margin-bottom: var(--spacing-2);
+}
+
+.footer-section ul li a {
+  transition: color 0.2s ease-in-out;
+}
+
+.footer-section ul li a:hover {
+  color: var(--primary-orange);
+  text-decoration: none;
+}
+
+/* Footer Bottom Text */
+.footer-bottom {
+  text-align: center;
+  margin-top: var(--spacing-10);
+  padding-top: var(--spacing-6);
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.footer-bottom p {
+  font-family: var(--font-body);
+  font-size: var(--font-size-sm);
+  color: rgba(255, 255, 255, 0.6);
+}
+
+
+/* Tablet (≥768px) */
+@media (min-width: 768px) {
+  .footer-container {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--spacing-6);
+  }
+
+  .footer-section {
+    flex: 1;
+    min-width: 250px;
+  }
+
+  .footer-section h3 {
+    font-size: var(--font-size-2xl); /* Restore larger headings on tablet */
+  }
+}
+
+/* Desktop (≥1024px) */
+@media (min-width: 1024px) {
+  .footer {
+    padding: var(--spacing-12) var(--spacing-8);
+  }
+
+  .footer-container {
+    gap: var(--spacing-8);
+  }
+
+  .footer-section h3 {
+    font-size: var(--font-size-3xl); /* Even larger on desktop if needed */
+  }
+}

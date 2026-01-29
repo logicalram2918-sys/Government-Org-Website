@@ -1,0 +1,360 @@
+/* src/Pages/QuoteUnquote.css */
+
+/* --- Page Container --- */
+.quote-unquote-page {
+  padding-bottom: 4rem;
+  background-color: #f8f8f8;
+}
+
+.quote-hero-section {
+  background-color: #FF6B00; /* Already correct */
+  color: #FFFFFF; /* Already correct */
+  padding: 5rem 0; /* CHANGE: Adjust horizontal padding to 0 here. Internal elements will get padding. */
+  text-align: center; /* Already correct */
+  margin-bottom: var(--spacing-10); /* Already correct based on previous updates */
+  width: 100%; /* CRITICAL CHANGE: Ensure this is 100% for full-width orange background */
+  /* Remove any fixed 'height' if it's causing issues. Let content and padding define height. */
+}
+
+.quote-hero-section .hero-title {
+  font-size: var(--font-size-6xl); /* Already correct based on previous updates */
+  font-weight: 700; /* Already correct based on previous updates */
+  margin-bottom: var(--spacing-4); /* Already correct based on previous updates */
+  letter-spacing: -1px; /* Already correct */
+
+  /* ADD THESE PROPERTIES to constrain and pad the title like homepage's .hero-content */
+  max-width: 900px; /* ADD: Constrain the title's width */
+  margin-left: auto; /* ADD: Center the constrained title */
+  margin-right: auto; /* ADD: Center the constrained title */
+  padding: 0 var(--spacing-8); /* ADD: Apply horizontal padding to the title */
+  box-sizing: border-box; /* ADD: Ensure padding is included in width calculation */
+}
+
+.quote-hero-section .hero-subtitle {
+  font-size: var(--font-size-2xl); /* Already correct based on previous updates */
+  font-weight: 400; /* Already correct */
+  margin: 0 auto; /* Already correct for centering */
+  line-height: 1.5; /* Already correct based on previous updates */
+  color: rgba(255, 255, 255, 0.9); /* Already correct based on previous updates */
+  text-shadow: var(--shadow-sm); /* Already correct based on previous updates */
+
+  /* ADD THESE PROPERTIES to constrain and pad the subtitle like homepage's .hero-content */
+  max-width: 900px; /* This was already here, but ensure it's still present */
+  padding: 0 var(--spacing-8); /* ADD: Apply horizontal padding to the subtitle */
+  box-sizing: border-box; /* ADD: Ensure padding is included in width calculation */
+}
+
+/* --- Main Content Container --- */
+.main-content-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 var(--spacing-6);
+
+}
+
+/* --- Common Style for all main content sections (cards, vision, modi) --- */
+.statement-section {
+    margin-bottom: 2.5rem;
+    max-width: 900px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* --- Statement Card Base Styles --- */
+.statement-card {
+  background-color: #FFFFFF;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+  padding: 2.5rem;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  width: 100%;
+}
+
+.statement-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+
+
+.statement-card .card-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #FF6B00;
+  margin-bottom: 1rem;
+  text-align: center; /* Center title if logo is centered above it */
+}
+
+.statement-card .card-quote,
+.statement-card .card-text {
+  font-size: 1rem;
+  color: #555555;
+  line-height: 1.6;
+  margin-bottom: 1.5rem;
+  flex-grow: 1;
+}
+
+.statement-card .card-source {
+  font-size: 0.9rem;
+  color: #777777;
+  font-style: italic;
+  margin-top: auto;
+}
+
+
+/* --- ArthaSanvaan General Vision Section --- */
+.arthasanvaan-general-vision-section {
+    background-color: #FFFFFF;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    padding: 3rem;
+}
+
+.arthasanvaan-general-vision-section .section-title {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #FF6B00;
+  margin-bottom: 1.5rem;
+  text-align: center;
+}
+
+.arthasanvaan-general-vision-section .section-description {
+  font-size: 1.1rem;
+  color: #555555;
+  line-height: 1.7;
+  max-width: 900px;
+  margin: 0 auto 2rem auto;
+  text-align: center;
+}
+
+.arthasanvaan-general-vision-section .vision-points {
+  list-style: none;
+  padding: 0;
+  margin: 0 auto;
+  max-width: 800px;
+}
+
+.arthasanvaan-general-vision-section .vision-points li {
+  font-size: 1rem;
+  color: #333333;
+  line-height: 1.6;
+  margin-bottom: 0.8rem;
+  padding-left: 1.5rem;
+  position: relative;
+}
+
+.arthasanvaan-general-vision-section .vision-points li::before {
+  content: '•';
+  color: #FF6B00;
+  font-size: 1.5rem;
+  position: absolute;
+  left: 0;
+  top: -2px;
+}
+
+/* --- Modi's Vision for MSMEs Section --- */
+.modi-msme-section {
+    background-color: #FFFFFF;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    padding: 3rem;
+}
+
+.modi-content-wrapper {
+    display: flex;
+    flex-direction: row;
+    gap: 2rem;
+    align-items: flex-start;
+}
+
+.modi-text-content {
+    flex: 1;
+    font-size: 1rem;
+    color: #555555;
+    line-height: 1.7;
+}
+
+.modi-text-content .section-title {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #FF6B00;
+    margin-bottom: 1.5rem;
+    text-align: left;
+}
+
+.modi-text-content p {
+    margin-bottom: 1rem;
+}
+
+.modi-image-container {
+    flex-shrink: 0;
+    width: 350px;
+    height: auto;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.modi-photo {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    object-fit: cover;
+}
+
+/* --- Media Queries for Responsiveness --- */
+
+/* Container that wraps the 3 cards */
+.statement-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: stretch;
+  width: 100%;
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 2rem;
+  box-sizing: border-box;
+  gap: 1.5rem;
+}
+
+/* Each card section (quote, vision, mission) */
+.statement-row .statement-section {
+  width: 33.33%;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Card styling */
+.statement-card {
+  height: 100%;
+  background: white;
+  padding: 1.5rem;
+  border-radius: 12px;
+  box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+/* Partners section */
+.quote-partners-section {
+  text-align: center;
+  margin: 50px 0;
+}
+
+.partners-title {
+  font-size: 2rem;
+  font-weight: bold;
+  color: #FF6F00; /* Bhagva/Saffron Orange */
+  margin-bottom: 20px;
+}
+
+.quote-image-container {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.quote-image {
+  max-width: 90%;
+  height: auto;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* Small screens (e.g., mobile phones) */
+@media (max-width: 767px) {
+  .quote-hero-section {
+    padding: 3rem 1rem;
+  }
+
+  .quote-hero-section .hero-title {
+    font-size: 2.2rem;
+  }
+
+  .quote-hero-section .hero-subtitle {
+    font-size: 1rem;
+  }
+
+  .statement-row {
+    flex-direction: column;
+    gap: 1.5rem;
+    padding: 1rem;
+  }
+
+  .statement-row .statement-section {
+    width: 100%;
+  }
+
+  .statement-section {
+    margin-bottom: 1.5rem;
+    padding: 2rem 1.5rem;
+  }
+
+  .card-logo-container {
+    width: 60px;
+    height: 60px;
+    margin-bottom: 1rem;
+  }
+
+  .statement-card .card-title {
+    font-size: 1.3rem;
+  }
+
+  .statement-card .card-quote,
+  .statement-card .card-text {
+    font-size: 0.95rem;
+  }
+
+  .arthasanvaan-general-vision-section .section-title {
+    font-size: 1.8rem;
+  }
+
+  .arthasanvaan-general-vision-section .section-description,
+  .arthasanvaan-general-vision-section .vision-points li {
+    font-size: 0.95rem;
+  }
+
+  .modi-content-wrapper {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .modi-image-container {
+    width: 100%;
+    max-width: 300px;
+    margin-bottom: 1.5rem;
+  }
+
+  .modi-text-content .section-title {
+    text-align: center;
+  }
+
+  .quote-partners-section {
+    margin: 2rem 1rem;
+  }
+
+  .partners-title {
+    font-size: 1.5rem;
+  }
+}
+
+/* Tablet screens (e.g., between 768px and 1023px) */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .quote-hero-section .hero-title {
+    font-size: 3rem;
+  }
+
+  .statement-section {
+    padding: 2.5rem;
+  }
+
+  .modi-image-container {
+    width: 300px;
+  }
+}

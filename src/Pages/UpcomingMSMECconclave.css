@@ -1,0 +1,296 @@
+/* src/pages/UpcomingMSMECconclave.css */
+
+.conclave-section {
+  background-color: var(--bg-light-gray);
+  padding-bottom: var(--spacing-20); /* Extra padding at bottom */
+}
+
+/* section-header styles are now global in index.css */
+
+.conclave-overview {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-10);
+  margin-bottom: var(--spacing-16);
+  align-items: center;
+}
+
+.overview-content {
+  flex: 2; /* Takes more space */
+  min-width: 300px;
+}
+
+.overview-content h3 {
+  font-size: var(--font-size-4xl);
+  color: var(--secondary-black);
+  margin-bottom: var(--spacing-6);
+}
+
+.overview-content p {
+  font-size: var(--font-size-lg);
+  color: var(--text-dark);
+  margin-bottom: var(--spacing-6);
+}
+
+.conclave-info-cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-6);
+  margin-top: var(--spacing-8);
+}
+
+.info-card {
+  flex: 1;
+  min-width: 200px;
+  padding: var(--spacing-6);
+  text-align: center;
+  background-color: var(--secondary-white);
+  border-radius: var(--border-radius-lg);
+}
+
+.info-card h4 {
+  font-size: var(--font-size-xl);
+  color: var(--primary-orange);
+  margin-bottom: var(--spacing-2);
+}
+
+.info-card p {
+  font-size: var(--font-size-base);
+  margin-bottom: 0;
+  color: var(--text-light);
+}
+
+.info-card .btn {
+  margin-top: var(--spacing-4);
+  padding: var(--spacing-3) var(--spacing-5);
+  font-size: var(--font-size-base);
+}
+
+
+.overview-image {
+  flex: 1; /* Takes less space */
+  min-width: 300px;
+  border-radius: var(--border-radius-lg);
+  overflow: hidden; /* For image hover effect */
+  box-shadow: var(--shadow-xl);
+}
+
+.overview-image img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: cover;
+}
+
+.conclave-sections {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--spacing-10);
+}
+
+.conclave-speakers,
+.conclave-schedule {
+  background-color: var(--secondary-white);
+  padding: var(--spacing-10);
+  border-radius: var(--border-radius-xl);
+  box-shadow: var(--shadow-lg);
+}
+
+.conclave-speakers h3,
+.conclave-schedule h3 {
+  font-size: var(--font-size-4xl);
+  color: var(--primary-orange);
+  margin-bottom: var(--spacing-8);
+  text-align: center;
+}
+
+.speaker-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--spacing-6);
+}
+
+.speaker-card {
+  padding: var(--spacing-6);
+  background-color: var(--bg-light-gray);
+  border-radius: var(--border-radius-md);
+  text-align: center;
+}
+
+.speaker-card h4 {
+  font-size: var(--font-size-xl);
+  color: var(--secondary-black);
+  margin-bottom: var(--spacing-1);
+}
+
+.speaker-card p {
+  font-size: var(--font-size-base);
+  color: var(--text-dark);
+  margin-bottom: var(--spacing-1);
+}
+
+.speaker-card .speaker-affiliation {
+  font-size: var(--font-size-sm);
+  color: var(--text-light);
+  font-style: italic;
+  margin-bottom: 0;
+}
+
+.schedule-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-6);
+}
+
+.schedule-item {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--spacing-6);
+  padding: var(--spacing-6);
+  background-color: var(--bg-light-gray);
+  border-left: 5px solid var(--primary-orange);
+  border-radius: var(--border-radius-md);
+}
+
+.schedule-time {
+  flex-shrink: 0;
+  font-family: var(--font-heading);
+  font-size: var(--font-size-lg);
+  font-weight: 700;
+  color: var(--primary-orange);
+  width: 100px; /* Fixed width for time */
+}
+
+.schedule-details h4 {
+  font-size: var(--font-size-xl);
+  color: var(--secondary-black);
+  margin-bottom: var(--spacing-2);
+}
+
+.schedule-details p {
+  font-size: var(--font-size-base);
+  color: var(--text-dark);
+  margin-bottom: 0;
+}
+
+/* ✅ Mobile Responsive Adjustments (max-width: 768px) */
+@media (max-width: 768px) {
+  .conclave-overview {
+    flex-direction: column;
+    gap: var(--spacing-8);
+  }
+
+  .overview-content,
+  .overview-image {
+    flex: 1 1 100%;
+    min-width: 0;
+    width: 100%;
+  }
+
+  .overview-content h3 {
+    font-size: var(--font-size-3xl);
+  }
+
+  .overview-content p {
+    font-size: var(--font-size-base);
+  }
+
+  .conclave-info-cards {
+    flex-direction: column;
+    gap: var(--spacing-4);
+  }
+
+  .info-card h4 {
+    font-size: var(--font-size-lg);
+  }
+
+  .info-card p {
+    font-size: var(--font-size-sm);
+  }
+
+  .conclave-sections {
+    grid-template-columns: 1fr; /* Stack columns on mobile */
+    gap: var(--spacing-8);
+  }
+
+  .conclave-speakers,
+  .conclave-schedule {
+    padding: var(--spacing-8);
+  }
+
+  .conclave-speakers h3,
+  .conclave-schedule h3 {
+    font-size: var(--font-size-3xl);
+    margin-bottom: var(--spacing-6);
+  }
+
+  .speaker-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .speaker-card {
+    padding: var(--spacing-5);
+  }
+
+  .speaker-card h4 {
+    font-size: var(--font-size-lg);
+  }
+
+  .speaker-card p {
+    font-size: var(--font-size-sm);
+  }
+
+  .schedule-item {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: var(--spacing-3);
+  }
+
+  .schedule-time {
+    width: auto; /* Remove fixed width */
+    font-size: var(--font-size-base);
+  }
+
+  .schedule-details h4 {
+    font-size: var(--font-size-lg);
+  }
+
+  .schedule-details p {
+    font-size: var(--font-size-sm);
+  }
+}
+.zoom-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.8);
+  backdrop-filter: blur(2px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  cursor: zoom-out;
+}
+
+.zoomed-image {
+  max-width: 90%;
+  max-height: 90%;
+  border-radius: 12px;
+  box-shadow: 0 0 30px rgba(255, 255, 255, 0.3);
+  transition: transform 0.3s ease;
+  animation: zoomIn 0.2s ease-in-out;
+}
+
+@keyframes zoomIn {
+  from {
+    transform: scale(0.85);
+    opacity: 0.5;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}

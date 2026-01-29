@@ -1,0 +1,37 @@
+/* src/pages/ContactUs.css */
+.contact-us-section {
+  background-color: var(--bg-light-gray);
+  padding-bottom: var(--spacing-20);
+}
+
+/* section-header styles are now global in index.css */
+
+.contact-content {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: var(--spacing-8);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-10);
+  background-color: var(--secondary-white);
+  border-radius: var(--border-radius-xl);
+  box-shadow: var(--shadow-lg);
+}
+
+/* Add more styles as we build the contact form and member list */
+/* Mobile adjustments */
+/* Mobile & Tablet Responsiveness */
+@media (max-width: 768px) {
+  .contact-content {
+    padding: var(--spacing-6);
+    border-radius: var(--border-radius-lg); /* Slightly smaller radius on mobile */
+    box-shadow: var(--shadow-md); /* Softer shadow on smaller screens */
+    gap: var(--spacing-6); /* Less vertical spacing for better compact view */
+  }
+
+  .contact-us-section {
+    padding-left: var(--spacing-4);
+    padding-right: var(--spacing-4);
+  }
+}
+

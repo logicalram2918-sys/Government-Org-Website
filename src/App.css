@@ -1,0 +1,27 @@
+/* src/App.css */
+
+/* Global layout for the entire app container */
+.App {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  /* No padding-top here for .App */
+}
+
+/* Main content area */
+main {
+  flex: 1; /* Expands to fill available vertical space */
+  max-width: 1200px; /* Constrains content width */
+  margin: 0 auto; /* Horizontally center the content */
+  padding: var(--spacing-8); /* Default desktop/tablet padding */
+  width: 100%;
+  /* Removed: margin-top: 80px; */
+}
+
+/* ✅ Mobile-first basic adjustments */
+@media (max-width: 768px) {
+  main {
+    padding: var(--spacing-4); /* Reduced padding for mobile */
+    /* Removed: margin-top: 80px; */
+  }
+}

@@ -1,0 +1,304 @@
+/* src/components/Layout/Header.css */
+
+/* --- Base Header Styles --- */
+.header {
+  position: fixed;
+  /* Keep header at the top */
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  /* Ensure header is above other content */
+  background-color: #FFFFFF;
+  /* White background for the header */
+  transition: background-color 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+  padding: 1rem 0;
+  /* Add vertical padding */
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  /* Subtle shadow for white header */
+  /* Add a default font-family if you have one for the whole site */
+  /* font-family: 'Open Sans', sans-serif; */
+  /* Example, use your desired font */
+}
+
+.header.sticky {
+  background-color: #F8F8F8;
+  /* Slightly off-white when scrolled to differentiate */
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+  /* More pronounced shadow when sticky */
+}
+
+/* --- Container for content inside header --- */
+.header>.container {
+  max-width: 1200px;
+  /* Adjust based on your main content width */
+  margin: 0 auto;
+  /* Center the container */
+  padding: 0 1.5rem;
+  /* Horizontal padding for responsiveness */
+  display: flex;
+  justify-content: space-between;
+  /* Space out logo and nav */
+  align-items: center;
+  /* Vertically align items */
+}
+
+/* --- Logo Styles --- */
+.logo {
+  font-size: 1.85rem;
+  /* Slightly larger font size for logo */
+  font-weight: 800;
+  /* Extra bold font for strong presence */
+  color: #FF6B00;
+  /* Vibrant orange for the logo */
+  text-decoration: none;
+  /* Remove underline */
+  white-space: nowrap;
+  /* Prevent logo text from wrapping */
+  letter-spacing: -0.5px;
+  /* Slight negative letter spacing for a tighter look */
+
+}
+
+.logo:hover {
+  color: #FFA500;
+  /* Slightly lighter orange on hover */
+}
+
+/* --- Desktop Navigation Styles --- */
+.header nav.hidden {
+  display: none;
+  /* Hide desktop nav by default on
+   small screens */
+}
+
+
+.header nav.md\:flex {
+  display: flex;
+  /* Show desktop nav on medium screens and up */
+  gap: 2rem;
+  /* Increased space between nav links for better separation */
+  align-items: center;
+}
+
+.nav-link {
+  color: #333333;
+  /* Dark charcoal grey for excellent readability on white */
+  text-decoration: none;
+  /* Remove underline */
+  font-size: 1.05rem;
+  /* Slightly larger font size for links */
+  font-weight: 600;
+  /* Semi-bold for a more prominent look */
+  padding: 0.25rem 0;
+  /* Add some vertical padding for click area */
+  position: relative;
+  /* For active indicator */
+  transition: color 0.3s ease, transform 0.2s ease;
+  /* Smooth color and subtle transform transition */
+}
+
+.nav-link:hover {
+  color: #FF6B00;
+  /* Orange highlight on hover */
+  transform: translateY(-2px);
+  /* Slight lift effect on hover */
+}
+
+.nav-link.active {
+  color: #FF6B00;
+  /* Orange for active link */
+  font-weight: 700;
+  /* Make active link bolder than others */
+}
+
+.nav-link.active::after {
+  content: '';
+  position: absolute;
+  bottom: -8px;
+  /* Position further below the text for a detached underline look */
+  left: 0;
+  width: 100%;
+  height: 3px;
+  /* Thicker underline */
+  background-color: #FF6B00;
+  /* Orange underline color */
+  border-radius: 2px;
+  transform: scaleX(1);
+  /* Ensure full width on active */
+  transition: transform 0.3s ease;
+  /* Smooth transform for underline */
+}
+
+/* --- Mobile Menu Button --- */
+.header button.md\:hidden {
+  display: block;
+  /* Show mobile menu button on small screens */
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0.5rem;
+  color: #FF6B00;
+  /* Orange color for mobile menu icon */
+  font-size: 1.75rem;
+  /* Adjust icon size if needed */
+}
+
+.header button:focus {
+  outline: none;
+  /* Remove focus outline */
+}
+
+/* --- Mobile Menu Panel --- */
+.mobile-menu-panel {
+  background-color: #FFFFFF;
+  /* White background for mobile menu */
+  width: 100%;
+  position: absolute;
+  /* Position below header */
+  top: 100%;
+  /* Start right below the header */
+  left: 0;
+  overflow: hidden;
+  /* Hide overflow for slide animation */
+  max-height: 0;
+  /* Initial state for closed menu (this is handled by JS conditional rendering) */
+  transition: max-height 0.3s ease-in-out;
+  /* Smooth transition */
+  box-shadow: 0 5px 10px rgba(0, 0, 0, 0.15);
+  /* More prominent shadow for mobile menu panel */
+}
+
+.mobile-menu-panel nav {
+  flex-direction: column;
+  /* Stack links vertically */
+  align-items: center;
+  /* Center links */
+  padding: 1.5rem 0;
+  /* More padding for mobile menu */
+  gap: 1.2rem;
+  /* Space between mobile links */
+}
+
+.mobile-menu-panel .nav-link {
+  color: #333333;
+  /* Dark text color for mobile menu links */
+  font-size: 1.1rem;
+  /* Slightly larger text in mobile menu */
+  font-weight: 600;
+  /* Semi-bold */
+}
+
+.mobile-menu-panel .nav-link:hover {
+  color: #FF6B00;
+  /* Orange highlight on hover for mobile links */
+}
+
+/* --- Media Queries for Responsiveness --- */
+@media (min-width: 768px) {
+
+  /* Adjust '768px' if your 'md' breakpoint is different */
+  .header button.md\:hidden {
+    display: none;
+    /* Hide mobile menu button on medium screens and up */
+  }
+
+  .header nav.hidden {
+    display: flex;
+    /* Ensure desktop nav is visible */
+  }
+}
+
+/* --- Highlight nav links on scroll --- */
+.scrolled-nav .nav-link {
+  color: #000000 !important;
+  /* Highlight all links with orange when scrolling */
+  font-weight: 700;
+  /* Make them bold */
+  transition: color 0.3s ease, font-weight 0.3s ease;
+  font-size: 1.1rem;
+  text-shadow: 0 0 3px rgba(255, 107, 0, 0.3);
+}
+
+.scrolled-nav .nav-link:hover {
+  color: #000000 !important;
+  /* Lighter orange on hover */
+}
+
+@media (max-width: 765px) {
+  .header {
+    padding: 0.5rem 0.3rem;
+    /* Slightly reduced padding for small screens */
+  }
+
+  .header>.container {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 1rem;
+  }
+
+  .logo {
+    font-size: 1.5rem;
+    /* Adjust logo size on small screens */
+  }
+
+  /* Show the mobile menu toggle button */
+  .mobile-toggle {
+    display: block;
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 1.75rem;
+    color: #FF6B00;
+    /* Vibrant orange for visibility */
+  }
+
+  /* Hide desktop nav on mobile */
+  .desktop-nav {
+    display: none;
+  }
+
+  /* Mobile menu panel defaults */
+  .mobile-menu-panel {
+    background-color: #FFFFFF;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease-in-out;
+    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.15);
+    z-index: 999;
+  }
+
+  /* When menu is open */
+  .mobile-menu-panel.open {
+    max-height: 100vh;
+    /* Full height when open */
+  }
+
+  .mobile-menu-panel nav {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 1.2rem 0;
+    gap: 1.2rem;
+  }
+
+  .header nav:not(.mobile-menu-panel nav) {
+    display: none;
+  }
+
+  .mobile-menu-panel .nav-link {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: #333333;
+    text-decoration: none;
+  }
+
+  .mobile-menu-panel .nav-link:hover {
+    color: #FF6B00;
+  }
+}
